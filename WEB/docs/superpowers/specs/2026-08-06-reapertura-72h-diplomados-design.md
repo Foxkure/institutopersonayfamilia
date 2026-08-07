@@ -112,9 +112,13 @@ la tarjeta ($6,000):
 
 Se parten en variantes `solo-fase-1` / `solo-fase-2` para que sigan a la tarjeta
 en ambas fases: fase-1 mantiene el texto actual ($4,500 y 3 pagos mensuales de
-$1,500); fase-2 dice $6,000 y remite las parcialidades a WhatsApp **sin
-mencionar un monto mensual**, porque el sitio no publica hoy una cifra de
-parcialidades para $6,000 y este cambio no debe inventar una.
+$1,500); fase-2 dice **$6,000 y 3 pagos mensuales de $2,000** (confirmado por el
+dueño; es además la cifra que el sitio publicaba cuando el precio era $6,000).
+
+Por coherencia, se agrega también la línea `precio-mensual solo-fase-2`
+—`o 3 pagos mensuales de $2,000`— bajo el monto de $6,000 en la tarjeta del hero
+y en la de compra, donde hoy fase-1 tiene su línea de $1,500 y fase-2 no tiene
+ninguna.
 
 ## Fuera de alcance
 
