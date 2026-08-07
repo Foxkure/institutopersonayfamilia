@@ -348,6 +348,7 @@ body.fase-3 .solo-compra { display: none !important; }
   padding: 34px 32px;
 }
 .compra-precio .hero-card-etiqueta { color: var(--color-arena); }
+.compra-precio .precio-mensual { color: var(--color-arena); }
 .compra-monto {
   font-family: var(--font-heading);
   font-size: 3.2rem;

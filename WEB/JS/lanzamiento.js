@@ -2,6 +2,7 @@
 // lanzamiento (diplomados). Lee las fechas de data-* en <body>:
 //   data-price-deadline  → fin del precio de lanzamiento
 //   data-event-start     → inicio del diplomado
+//   data-price-start     → inicio opcional del precio promocional
 // Lógica pura testeable + wiring DOM. NO incluye popup de salida.
 (function () {
     'use strict';
@@ -13,10 +14,11 @@
         return Date.parse(raw);
     }
 
-    function getPhase(nowMs, deadlineMs, eventMs) {
+    function getPhase(nowMs, deadlineMs, eventMs, startMs) {
+        if (nowMs >= eventMs) return 3;
+        if (!isNaN(startMs) && startMs != null && nowMs < startMs) return 2;
         if (nowMs < deadlineMs) return 1;
-        if (nowMs < eventMs) return 2;
-        return 3;
+        return 2;
     }
 
     function formatRemaining(ms) {
@@ -65,12 +67,14 @@
         var body = document.body;
         var deadline = parseDate(body.getAttribute('data-price-deadline'));
         var eventStart = parseDate(body.getAttribute('data-event-start'));
+        var priceStart = parseDate(body.getAttribute('data-price-start')); // opcional
         if (isNaN(deadline) || isNaN(eventStart)) return; // sin fechas → sin motor
 
-        // Override de prueba: ?fase=2 / ?fase=3 (solo visual; el cobro lo decide el backend).
+        // Override de prueba: ?fase=1 / ?fase=2 / ?fase=3 (solo visual; el cobro lo decide el backend).
         var offset = 0;
         try {
             var forced = new URLSearchParams(window.location.search).get('fase');
+            if (forced === '1' && !isNaN(priceStart) && Date.now() < deadline) offset = priceStart - Date.now() + 1000;
             if (forced === '2') offset = deadline - Date.now() + 1000;
             if (forced === '3') offset = eventStart - Date.now() + 1000;
         } catch (e) {}
@@ -94,7 +98,7 @@
         }
         function tick() {
             var n = now();
-            var phase = getPhase(n, deadline, eventStart);
+            var phase = getPhase(n, deadline, eventStart, priceStart);
             if (phase !== currentPhase) applyPhase(phase);
             if (phase === 3) return; // terminó: compra oculta vía CSS
             var target = (phase === 1) ? deadline : eventStart;

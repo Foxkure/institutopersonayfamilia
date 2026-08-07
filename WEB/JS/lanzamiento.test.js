@@ -49,3 +49,29 @@ test('formatRemaining / short: basic shape', () => {
     assert.strictEqual(formatRemaining(ms), '1d 2h 5m 0s');
     assert.strictEqual(formatRemainingShort(ms), '1d 2h');
 });
+
+const START = Date.UTC(2026, 7, 7, 4, 0, 0);   // 6 ago 2026 22:00 CDMX
+const END   = Date.UTC(2026, 7, 10, 4, 0, 0);  // 9 ago 2026 22:00 CDMX
+const INICIO = Date.UTC(2026, 7, 13, 2, 0, 0); // 12 ago 2026 20:00 CDMX (Pareja)
+
+test('getPhase: before the window opens = 2 (precio normal)', () => {
+    assert.strictEqual(getPhase(START - 1, END, INICIO, START), 2);
+});
+test('getPhase: exactly at the start = 1', () => {
+    assert.strictEqual(getPhase(START, END, INICIO, START), 1);
+});
+test('getPhase: inside the window = 1', () => {
+    assert.strictEqual(getPhase(START + 3600000, END, INICIO, START), 1);
+});
+test('getPhase: at the end of the window = 2', () => {
+    assert.strictEqual(getPhase(END, END, INICIO, START), 2);
+});
+test('getPhase: after the window, before the course = 2', () => {
+    assert.strictEqual(getPhase(END + 3600000, END, INICIO, START), 2);
+});
+test('getPhase: at/after course start = 3 even inside the window', () => {
+    assert.strictEqual(getPhase(INICIO, END, INICIO, START), 3);
+});
+test('getPhase: NaN start behaves like no start', () => {
+    assert.strictEqual(getPhase(START - 1, END, INICIO, NaN), 1);
+});
