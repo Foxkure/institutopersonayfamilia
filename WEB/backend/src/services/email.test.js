@@ -11,7 +11,8 @@ test('pareja email uses the pareja title, link, and start date', () => {
   assert.match(subject, /Pareja/);
   assert.match(html, /Ana/);
   assert.match(html, /https:\/\/chat\.whatsapp\.com\/PAREJA/);
-  assert.match(html, /12 de agosto de 2026/);
+  assert.match(html, /martes 12 de enero de 2027/);
+  assert.match(html, /sesiones son los martes/);
   assert.match(html, /4,500/); // formatted MXN
 });
 
@@ -24,6 +25,7 @@ test('desarrollo email uses the desarrollo link and start date', () => {
   assert.match(subject, /Humano/);
   assert.match(html, /https:\/\/chat\.whatsapp\.com\/DESARROLLO/);
   assert.match(html, /11 de agosto de 2026/);
+  assert.match(html, /sesiones son los miércoles/);
 });
 
 test('throws on unknown course', () => {

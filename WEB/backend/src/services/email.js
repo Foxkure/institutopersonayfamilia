@@ -5,13 +5,15 @@ const COURSE_INFO = {
   pareja: {
     titulo: 'Diplomado en Desarrollo de Habilidades en Pareja',
     tipo: 'diplomado',
-    inicio: '12 de agosto de 2026',
+    inicio: 'martes 12 de enero de 2027',
+    dia: 'martes',
     whatsappEnv: 'WHATSAPP_PAREJA',
   },
   desarrollo: {
     titulo: 'Diplomado en Desarrollo Humano',
     tipo: 'diplomado',
     inicio: '11 de agosto de 2026',
+    dia: 'miércoles',
     whatsappEnv: 'WHATSAPP_DESARROLLO',
   },
   seminario: {
@@ -47,7 +49,7 @@ function buildEnrollmentEmail({ nombre, curso, monto, externalReference, fechaPa
     ? `<h2 style="font-size:17px;color:#b85c2c;margin:24px 0 8px;">¿Cuándo es?</h2>
        <p style="font-size:15px;line-height:1.6;">Es una <strong>sesión única</strong>: jueves <strong>6 de agosto de 2026</strong>, de 20:00 a 22:00 hrs (tiempo del centro de México) por Zoom. El enlace de acceso, el material de trabajo y la grabación (disponible 48 horas) se comparten en el grupo de WhatsApp.</p>`
     : `<h2 style="font-size:17px;color:#b85c2c;margin:24px 0 8px;">¿Cuándo empezamos?</h2>
-       <p style="font-size:15px;line-height:1.6;">El diplomado inicia el <strong>${info.inicio}</strong>. Las sesiones son los miércoles de 8:00 a 10:00 pm (CDMX) por Zoom. El enlace de cada sesión se publica en el grupo de WhatsApp.</p>`;
+       <p style="font-size:15px;line-height:1.6;">El diplomado inicia el <strong>${info.inicio}</strong>. Las sesiones son los ${info.dia} de 8:00 a 10:00 pm (CDMX) por Zoom. El enlace de cada sesión se publica en el grupo de WhatsApp.</p>`;
   const subject = `¡Bienvenido/a al ${info.titulo}! Tu lugar está confirmado`;
 
   const enlacesFrase = esSeminario

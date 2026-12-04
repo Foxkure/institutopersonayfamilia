@@ -727,6 +727,11 @@
   max-width: 920px;
   margin: 8px auto 0;
 }
+/* 4 módulos → cuadrícula 2×2 en escritorio (evita una tarjeta huérfana) */
+.temario-grid-4 {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  max-width: 760px;
+}
 .temario-card {
   display: flex;
   align-items: flex-start;
@@ -934,9 +939,9 @@
 }
 .bifurcacion-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
   gap: 28px;
-  max-width: 1140px;
+  max-width: 920px;
   margin: 0 auto;
 }
 .bifurcacion-card {

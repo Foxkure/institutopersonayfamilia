@@ -4,6 +4,16 @@
       "source": "/backend/:path*",
       "destination": "/404",
       "permanent": false
+    },
+    {
+      "source": "/seminario",
+      "destination": "/diplomados",
+      "permanent": true
+    },
+    {
+      "source": "/seminario.html",
+      "destination": "/diplomados.html",
+      "permanent": true
     }
   ]
 }

@@ -157,7 +157,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 // ── Meta Pixel ──
                 // Values are display/pixel approximations of the server-side price.
                 var PIXEL_INFO = {
-                    pareja:     { value: 4500, name: 'Diplomado en Desarrollo de Habilidades en Pareja' },
+                    pareja:     { value: 6000, name: 'Diplomado en Desarrollo de Habilidades en Pareja' },
                     desarrollo: { value: 4500, name: 'Diplomado en Desarrollo Humano' },
                 };
                 var pinfo = PIXEL_INFO[curso];
